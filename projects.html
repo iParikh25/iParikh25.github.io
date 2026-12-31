@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects by Ishan Parikh</title>
+<meta name="claude:search" content="Projects page of Ishan Parikh’s engineering portfolio. Case studies of an optical receiver board, a vehicle control unit, a Taco Bell clock and a capacitance sensor, plus satellite and smart bottle projects, with board renders and photos. Bauhaus style.">
+<meta name="description" content="Circuit board, robotics and embedded projects by Ishan Parikh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="index.html" aria-label="Ishan Parikh, home"><i></i><i></i><i></i><span>Ishan Parikh</span></a>
+  <nav><a href="projects.html" aria-current="page">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="wrap top">
+  <h1>projects</h1>
+  <div class="cards index">
+    <a href="#aerolink"><img src="art/aerolink.svg" alt=""><h3>Aerolink</h3></a>
+    <a href="#vcu"><img src="art/vcu.svg" alt=""><h3>Custom VCU</h3></a>
+    <a href="#capacitance"><img src="art/capacitance.svg" alt=""><h3>Capacitance Sensor</h3></a>
+    <a href="#satellite"><img src="art/satellite.svg" alt=""><h3>Satellite Simulation</h3></a>
+    <a href="#bottle"><img src="art/bottle.svg" alt=""><h3>Smart Water Bottle</h3></a>
+    <a href="#taco"><img src="art/taco.svg" alt=""><h3>Taco Bell Clock</h3></a>
+  </div>
+</section>
+
+<section id="aerolink" class="hero black">
+  <div><h2>Aerolink</h2><p class="lead">A receiver board for sending data by infrared light between a drone and a ground station</p><ul class="plain"><li>Role: Receiver design</li><li>Team: 2 people</li><li>Built with KiCad and LTspice</li></ul></div>
+  <img src="art/aerolink.svg" alt="">
+</section>
+<section class="wrap">
+  <div class="split">
+    <div><h3 class="h">the problem</h3><p>The signal is a flicker of about 1 µA, buried under room light up to 100 times stronger. The board has to keep the flicker, drop the room light, and hand a microcontroller clean highs and lows.</p></div>
+    <table><thead><tr><th>Requirement</th><th>Target</th><th>Simulated</th></tr></thead><tbody>
+      <tr><th>Weakest signal</th><td>1 µA</td><td>0.5 µA, no errors</td></tr>
+      <tr><th>Room light</th><td>100 µA</td><td>165 µA limit</td></tr>
+      <tr><th>Logic output</th><td>3.3 V</td><td>3.3 V</td></tr>
+    </tbody></table>
+  </div>
+  <h3 class="h">the design</h3>
+  <div class="design">
+    <figure><img src="img/aerolink-board.png" alt="3D render of the Aerolink receiver board with its chips, headers and gold test points"><figcaption>The routed board, rendered from my KiCad files.</figcaption></figure>
+    <div>
+      <p><b>Amplifier:</b> an OPA2325 turns each microamp of light into 10 mV.</p>
+      <p><b>Filter:</b> blocks anything below 14.5 kHz. A 10 nF capacitor let lamp flicker cause bit errors, so I changed it to 2.2 nF and the errors stopped.</p>
+      <p><b>Decision:</b> a 20 times gain stage feeds a TLV3501 comparator, which outputs 0 or 3.3 V.</p>
+    </div>
+  </div>
+  <h3 class="h">the result</h3>
+  <div class="tiles"><div><b>0.5 µA</b><span>Weakest signal read without errors in simulation, against a target of 1 µA</span></div><div><b>0 errors</b><span>From lamp flicker in simulation, after the filter change</span></div><div><b>0.3 µA</b><span>Where it stops working: the signal is barely above the comparator’s noise margin</span></div></div>
+</section>
+
+<section id="vcu" class="hero blue">
+  <div><h2>Custom VCU</h2><p class="lead">A vehicle control unit that powers itself from 12 V, talks to the car and records what happens</p><ul class="plain"><li>February to September 2026</li><li>Built with KiCad</li></ul></div>
+  <img src="art/vcu.svg" alt="">
+</section>
+<section class="wrap">
+  <h3 class="h">the design</h3>
+  <div class="design">
+    <svg class="block" viewBox="0 0 860 500" role="img" aria-label="Block diagram: 12 volts is regulated to 5 volts, then 3.3 volts, which powers an ESP32 connected to CAN, MicroSD and a real-time clock">
+      <path d="M100 100H740V260H430V400M140 400H720" fill="none" stroke="#161616" stroke-width="11"/>
+      <circle cx="110" cy="100" r="80" fill="#e8480d"/><rect x="345" y="25" width="170" height="150" fill="#f6be17"/><rect x="655" y="25" width="170" height="150" fill="#f6be17"/>
+      <rect x="315" y="205" width="230" height="110" fill="#161616"/>
+      <rect x="30" y="350" width="220" height="120" fill="#1b4a9c"/><rect x="320" y="350" width="220" height="120" fill="#1b4a9c"/><rect x="610" y="350" width="220" height="120" fill="#1b4a9c"/>
+      <g text-anchor="middle" font-size="36" font-weight="700" fill="#f7f0e3"><text x="110" y="112" fill="#161616">12 V</text><g fill="#161616"><text x="430" y="98">5 V</text><text x="740" y="98">3.3 V</text></g><text x="430" y="272">ESP32</text><text x="140" y="405">CAN bus</text><text x="430" y="405">MicroSD</text><text x="720" y="405">Clock</text></g>
+      <g text-anchor="middle" font-size="22" fill="#f7f0e3"><g fill="#161616"><text x="430" y="135">LM2596</text><text x="740" y="135">AMS1117</text></g><text x="140" y="440">SN65HVD230</text><text x="430" y="440">SPI logging</text><text x="720" y="440">DS3231M</text></g>
+    </svg>
+    <div>
+      <p><b>Power:</b> steps 12 V down to 5 V, then 3.3 V, with a fuse and surge protection on the way in.</p>
+      <p><b>Signals:</b> split termination and ESD diodes protect the CAN lines.</p>
+      <p><b>Pins:</b> assigned so nothing interferes with the ESP32 starting up or being programmed.</p>
+    </div>
+  </div>
+</section>
+
+<section id="capacitance" class="hero orange">
+  <div><h2>Capacitance Measurement</h2><p class="lead">Designed an improved PCB for use on robotic arms</p><ul class="plain"><li>Role: Electrical Engineer</li><li>Team: 2 people, 12 weeks</li><li>Built with KiCad, Claude and VSCode</li></ul></div>
+  <img src="art/chip.svg" alt="">
+</section>
+<section class="wrap">
+  <h3 class="h">the problem</h3>
+  <p class="wide">A robotic arm should sense a surface before it hits it. Capacitance changes as an object gets close, but the change is tiny and shrinks quickly with distance, so the sensor has to sample fast and stay quiet.</p>
+  <h3 class="h">the design</h3>
+  <div class="design">
+    <figure><img src="img/capacitance-board.png" alt="3D render of the capacitance board with a gold coaxial connector and two matching rows of chips"><figcaption>Parts placed in KiCad, before routing.</figcaption></figure>
+    <div>
+      <p><b>Resonator:</b> the electrode shifts a tuned circuit, driven at a stepped-up voltage for a larger signal.</p>
+      <p><b>Sample and hold:</b> freezes the signal so an ADS8860 converter can read it at an exact moment.</p>
+      <p><b>Reference channel:</b> a matching second circuit without the electrode, to compare against.</p>
+    </div>
+  </div>
+  <h3 class="h">the targets</h3>
+  <div class="tiles"><div><b>200 Hz</b><span>Update rate the lab is aiming for</span></div><div><b>0.5 mm</b><span>Distance change it should be able to detect</span></div><div><b>2 channels</b><span>One for the electrode, one for reference</span></div></div>
+</section>
+
+<section id="satellite" class="more">
+  <img src="img/satellite-arm.jpg" alt="Black robotic arm clamped to a lab bench, holding a sensor module">
+  <div><h2>Satellite Simulation</h2><p>Two robotic arms inside a black box stand in for satellites, to test whether printed markers alone can tell each one where the other is. I had never used ROS2, so I learned it by building the satellite model and its control panels.</p><ul class="plain"><li>Role: Student Researcher</li><li>Built with ROS2, MoveIt and Python</li></ul></div>
+</section>
+<section id="bottle" class="more flip">
+  <img src="img/bottle-prototype.jpg" alt="3D printed black bottle base with an LED strip, exposed wiring and a circuit board">
+  <div><h2>Smart Water Bottle</h2><p>A bottle that weighs what you drink and sends the total to a phone app. The hardest part was debugging the code, so I simulated the circuit in Wokwi. The housing took more than ten CAD versions.</p><ul class="plain"><li>Role: Electronics, firmware and housing</li><li>Built with Arduino, C++, Swift and Autodesk Fusion</li></ul></div>
+</section>
+<section id="taco" class="hero yellow">
+  <div><h2>Taco Bell Clock</h2><p class="lead">A desk counter that shows how long it has been since my last Taco Bell</p><ul class="plain"><li>Arduino Mega 2560, 16 × 2 LCD, two buttons</li><li>Built with C++ and a 3D-printable taco case</li></ul></div>
+  <img src="art/taco.svg" alt="">
+</section>
+<section class="wrap">
+  <h3 class="h">the design</h3>
+  <div class="design">
+    <figure><div class="lcd"><p>Last Taco Bell:</p><p>2d 5h ago</p><svg id="taco-pixels" viewBox="0 0 17 8" role="img" aria-label="Pixel taco being eaten bite by bite"></svg></div><figcaption>The screen, drawn from the real pixel art in my code. The count is an example.</figcaption></figure>
+    <div>
+      <p><b>Reset:</b> hold the button for two seconds after an order, so a bump can’t wipe the count.</p>
+      <p><b>Memory:</b> the count is saved every hour and survives a power cut. A second button adds back any hours it missed.</p>
+      <p><b>Taco:</b> three custom characters wide, eaten bite by bite, using 7 of the screen’s 8 custom slots.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="contact" class="contact">
+  <div>
+    <h2>contact</h2>
+    <p>I’m looking for electrical engineering internships.</p>
+    <p class="big"><a href="https://www.linkedin.com/in/ishanpparikh">Message me on LinkedIn</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/ishanpparikh">linkedin.com/in/ishanpparikh</a><br>GitHub: <a href="https://github.com/iParikh25">github.com/iParikh25</a></p>
+  </div>
+  <img src="art/contact.svg" alt="">
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishan Parikh</title>
+<meta name="claude:search" content="Engineering portfolio website for Ishan Parikh, an electrical and computer engineering student at the University of Washington. Home page with introduction, project cards, skills and experience, linking to a separate projects page. Bauhaus style in orange, off-white, blue, yellow and black.">
+<meta name="description" content="ECE portfolio of Ishan Parikh, University of Washington. Circuit boards, sensors and robots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="index.html" aria-label="Ishan Parikh, home"><i></i><i></i><i></i><span>Ishan Parikh</span></a>
+  <nav><a href="projects.html">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+<main>
+<section class="cover">
+  <div><h1>Ishan Parikh</h1><p class="sub">ECE Portfolio</p><p class="uni">University of Washington - Seattle</p></div>
+  <img src="art/cover.svg" alt="Geometric drawing of a signal source, an op-amp and a chip wired together">
+</section>
+
+<section class="about">
+  <img src="img/ishan.jpg" width="900" height="900" alt="Ishan Parikh smiling in front of a lake and a volcano">
+  <div>
+    <h2>about me</h2>
+    <p>I’m studying electrical and computer engineering at the University of Washington. I like working on electrical hardware projects, especially when it pushes the boundaries of what I am familiar with.</p>
+    <ul class="plain"><li>Graduating June 2028</li><li>Looking for electrical engineering internships</li><li>Based in Seattle, open to relocation</li></ul>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>projects</h2>
+  <div class="cards">
+    <a href="projects.html#aerolink"><img src="art/aerolink.svg" alt=""><h3>Aerolink</h3><p>An infrared receiver board that reads light signals as weak as 0.5 µA in simulation.</p></a>
+    <a href="projects.html#vcu"><img src="art/vcu.svg" alt=""><h3>Custom VCU</h3><p>An ESP32 vehicle board that runs from 12 V, talks over CAN and logs to MicroSD.</p></a>
+    <a href="projects.html#capacitance"><img src="art/capacitance.svg" alt=""><h3>Capacitance Sensor</h3><p>A two-channel sensing board that will help robotic arms feel what is nearby.</p></a>
+    <a href="projects.html#satellite"><img src="art/satellite.svg" alt=""><h3>Satellite Simulation</h3><p>Two robotic arms test whether satellites can find each other from printed markers.</p></a>
+    <a href="projects.html#bottle"><img src="art/bottle.svg" alt=""><h3>Smart Water Bottle</h3><p>A bottle that weighs what you drink and sends the total to your phone.</p></a>
+    <a href="projects.html#taco"><img src="art/taco.svg" alt=""><h3>Taco Bell Clock</h3><p>A desk counter that shows how long it has been since my last Taco Bell.</p></a>
+  </div>
+  <a class="btn" href="projects.html">See all projects</a>
+</section>
+
+<section id="skills" class="skills">
+  <div class="wrap">
+    <h2>skills</h2>
+    <div class="three">
+      <div><i class="ci"></i><h3>PCB Design</h3><ul class="plain"><li>KiCad schematics and layout</li><li>LTspice simulation</li><li>Noise and temperature analysis</li><li>CAN, SPI and power regulation</li></ul></div>
+      <div><i class="sq"></i><h3>Robotics Stack</h3><ul class="plain"><li>ROS2, MoveIt and OpenCV</li><li>Arduino and ESP32</li><li>Autodesk Fusion and Onshape</li><li>Soldering, resin printing, laser cutting</li></ul></div>
+      <div><i class="tr"></i><h3>Teamwork</h3><ul class="plain"><li>Python, Java, JavaScript and SQL</li><li>Familiar with C++, Swift and Verilog</li><li>Git</li><li>Teaching workshops</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <h2>experience</h2>
+  <div class="jobs">
+    <article><i class="sq"></i><b>Sept 2026 to now</b><div><h3>Student Researcher, Sensor Systems Laboratory</h3><p>Designing a more accurate, faster-sampling capacitance sensor, and its PCB, for robotic arms.</p></div></article>
+    <article><i class="ci"></i><b>Sept 2026 to now</b><div><h3>Electrical Engineer, Husky CubeSat</h3><p>Designing power regulation for the steam-jet propulsion system on a student-built satellite, with sensors for monitoring and control.</p></div></article>
+    <article><i class="tr"></i><b>Apr 2026 to now</b><div><h3>Student Researcher, Nonlinear Dynamics and Controls Laboratory</h3><p>Using fiducial markers to find the relative positions of satellites, tested on robotic arms.</p></div></article>
+    <article><i class="sq"></i><b>Sept 2026 to now</b><div><h3>Technical Officer, Google Developer Group UW</h3><p>Running events and workshops on Google’s developer tools for students of every skill level.</p></div></article>
+    <article><i class="ci"></i><b>Sept 2025 to Sept 2026</b><div><h3>Software Engineer, Underwater Remotely Operated Vehicles</h3><p>Cut underwater camera distortion by 25% by correcting for lens and refraction. Wrote the OpenCV program that locates end effectors from AprilTags.</p></div></article>
+    <article><i class="tr"></i><b>Graduating June 2028</b><div><h3>B.S. in Electrical and Computer Engineering, University of Washington</h3><p>Relevant courses: Signals and Systems, Linear Algebra, CSE 1–3.</p></div></article>
+  </div>
+</section>
+</main>
+<footer id="contact" class="contact">
+  <div>
+    <h2>contact</h2>
+    <p>I’m looking for electrical engineering internships.</p>
+    <p class="big"><a href="https://www.linkedin.com/in/ishanpparikh">Message me on LinkedIn</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/ishanpparikh">linkedin.com/in/ishanpparikh</a><br>GitHub: <a href="https://github.com/iParikh25">github.com/iParikh25</a></p>
+  </div>
+  <img src="art/contact.svg" alt="">
+</footer>
+</body>
+</html>
